@@ -31,6 +31,6 @@ class AnimalFactory:
             raise ValueError(f"Unknown animal kind: {kind}")
         return animal_class(name)
 
-
+AnimalFactory.create("cow", "Rex")
 
     
