@@ -1,4 +1,12 @@
-from Safety import Cow, Chicken, Pig
+from Safety import Cow, Chicken, Pig, AnimalFactory
+import pytest
+
+def test_factory_creates_cow():
+    animal = AnimalFactory.create("cow", "Rex")
+    assert isinstance(animal, Cow)
+def test_factory_unknown_raises():
+    with pytest.raises(ValueError):
+        AnimalFactory.create("dragon", "Smaug")
 
 def test_cow_badweather():
     rex = Cow("Rex")
