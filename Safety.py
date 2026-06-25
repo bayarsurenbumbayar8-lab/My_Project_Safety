@@ -6,20 +6,31 @@ class Safety(ABC):
     @abstractmethod
     def bad_weather(self):
         ...
-
+    @abstractmethod
+    def predator_threat(self):
+        ...
+    
     
 class Cow(Safety):
     def bad_weather(self):
         return f"{self.name} needs a barn!"
+    def predator_threat(self):
+        return f"{self.name} fears wolves!"
 class Chicken(Safety):
     def bad_weather(self):
         return f"{self.name} needs a fox-proof coop!"
+    def predator_threat(self):
+        return f"{self.name} fears foxes/hawks!"
 class Pig(Safety):
     def bad_weather(self):
         return f"{self.name} needs a sty!"
+    def predator_threat(self):
+        return f"{self.name} fears human!"
 animals = [Cow("Rex"), Chicken("Whiskers"), Pig("Buddy")]
 for animal in animals:
     print(animal.bad_weather())
+for animal in animals:   
+    print(animal.predator_threat())
 class AnimalFactory:
     _registry =  {"cow": Cow, "chicken": Chicken, "pig": Pig}
 
@@ -31,6 +42,7 @@ class AnimalFactory:
             raise ValueError(f"Unknown animal kind: {kind}")
         return animal_class(name)
 
-AnimalFactory.create("cow", "Rex")
+rex = AnimalFactory.create("cow", "Rex")
+print(rex.bad_weather())
 
     
