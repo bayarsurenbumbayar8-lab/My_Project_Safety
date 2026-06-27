@@ -79,4 +79,5 @@ for event in events:
     print("-" * 20)
     for animal in animals:
         print(f"{animal.name:<10} {animal.safety:>8}")
-    
+    rex = Cow("Rex")
+print(repr(rex.status()))
