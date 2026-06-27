@@ -1,40 +1,65 @@
-from Safety import Cow, Chicken, Pig, AnimalFactory
+from Safety import Safety, Cow, Chicken, Pig, AnimalFactory
 import pytest
+
+
 
 def test_factory_creates_cow():
     animal = AnimalFactory.create("cow", "Rex")
     assert isinstance(animal, Cow)
+
+
 def test_factory_unknown_raises():
     with pytest.raises(ValueError):
         AnimalFactory.create("dragon", "Smaug")
 
-def test_cow_badweather():
+
+def test_weather_increases_safety():
     rex = Cow("Rex")
-    assert rex.bad_weather() == "Rex needs a barn!"
-def test_cow_predator_threat():
+    before = rex.safety
+    rex.face_bad_weather()
+    assert rex.safety > before          
+
+
+def test_predator_costs_energy():
+    buddy = Pig("Buddy")
+    before = buddy.energy
+    buddy.face_predator()
+    assert buddy.energy < before        
+
+
+
+def test_same_event_gives_different_outcomes():
+    cow = Cow("Rex")
+    chicken = Chicken("Whiskers")
+    pig = Pig("Buddy")
+    for a in (cow, chicken, pig):
+        a.respond("predator")
+    
+    assert chicken.stress > cow.stress
+    assert chicken.stress > pig.stress
+
+
+def test_cow_shelters_best_from_weather():
+    cow = Cow("Rex")
+    chicken = Chicken("Whiskers")
+    for a in (cow, chicken):
+        a.respond("weather")
+    assert cow.safety > chicken.safety
+
+
+
+def test_stats_stay_limited():
     rex = Cow("Rex")
-    assert rex.predator_threat() == "Rex fears wolves!"
-def test_chicken_badweather():
-    whiskers = Chicken("Whiskers")
-    assert whiskers.bad_weather() == "Whiskers needs a fox-proof coop!"
-def test_cow_predator_threat():
-    whiskers = Chicken("Whiskers")
-    assert whiskers.predator_threat() == "Whiskers fears foxes/hawks!"
-def test_pig_badweather():
-    buddy = Pig("Buddy")
-    assert buddy.bad_weather()=="Buddy needs a sty!"
-def test_pig_predator_threat():
-    buddy = Pig("Buddy")
-    assert buddy.predator_threat()=="Buddy fears human!"
-def test_polymorphism():
-    animals = [Cow("Rex"), Chicken("Whiskers"), Pig("Buddy")]
-    results = [a.bad_weather() for a in animals]
-    assert results[0] == "Rex needs a barn!"
-    assert results[1] == "Whiskers needs a fox-proof coop!"
-    assert results[2] == "Buddy needs a sty!"
-def test_polymorphism():
-    animals = [Cow("Rex"), Chicken("Whiskers"), Pig("Buddy")]
-    results = [a.predator_threat() for a in animals]
-    assert results[0] == "Rex fears wolves!"
-    assert results[1] == "Whiskers fears foxes/hawks!"
-    assert results[2] == "Buddy fears human!"
+    for _ in range(20):
+        rex.respond("predator")
+        rex.respond("weather")
+    assert 0 <= rex.stress <= 100
+    assert 0 <= rex.safety <= 100
+    assert 0 <= rex.energy <= 100
+
+
+
+def test_respond_returns_action_string():
+    rex = Cow("Rex")
+    line = rex.face_bad_weather()
+    assert "Rex" in line and "barn" in line
